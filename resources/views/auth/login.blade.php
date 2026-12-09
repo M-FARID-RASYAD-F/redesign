@@ -97,7 +97,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 4.25rem 1.5rem 2rem;
             position: relative;
             overflow-x: hidden;
             transition: background 0.4s ease;
@@ -182,8 +182,8 @@
         .container {
             position: relative;
             width: 100%;
-            max-width: 950px;
-            min-height: 620px;
+            max-width: 980px;
+            min-height: 670px;
             background: var(--card-bg);
             border: 1.5px solid var(--card-border);
             border-radius: 28px;
@@ -194,22 +194,21 @@
         }
 
         .forms-container {
-            position: absolute;
+            position: relative;
             width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
+            min-height: 670px;
+            display: flex;
+            align-items: center;
         }
 
         .signin-signup {
-            position: absolute;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            left: 75%;
+            position: relative;
+            left: 50%;
             width: 50%;
-            transition: 1s 0.7s ease-in-out;
+            transition: left 1s 0.7s ease-in-out;
             display: grid;
             grid-template-columns: 1fr;
+            align-items: center;
             z-index: 5;
         }
 
@@ -218,9 +217,8 @@
             align-items: center;
             justify-content: center;
             flex-direction: column;
-            padding: 1.5rem 4rem;
-            transition: all 0.2s 0.7s;
-            overflow: hidden;
+            padding: 2.25rem 2.75rem;
+            transition: opacity 0.2s 0.7s;
             grid-column: 1 / 2;
             grid-row: 1 / 2;
             width: 100%;
@@ -242,7 +240,7 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.75rem;
             padding: 0.35rem 0.95rem;
             border-radius: 9999px;
             background: var(--badge-bg);
@@ -267,26 +265,29 @@
         }
 
         .title {
-            font-size: 2.1rem;
+            font-size: 1.95rem;
+            line-height: 1.2;
             color: var(--title-color);
-            margin-bottom: 8px;
+            margin-bottom: 0.35rem;
             font-weight: 800;
             letter-spacing: -0.02em;
             text-align: center;
         }
 
         .subtitle-text {
-            font-size: 0.85rem;
+            font-size: 0.84rem;
+            line-height: 1.5;
+            max-width: 370px;
             color: var(--social-text);
-            margin-bottom: 1rem;
+            margin-bottom: 1.15rem;
             text-align: center;
         }
 
         /* Form Field Group & Visible Semantic Label (WCAG 3.3.2) */
         .form-field-group {
-            max-width: 380px;
+            max-width: 370px;
             width: 100%;
-            margin: 4px 0 6px;
+            margin: 0 0 0.85rem 0;
             display: flex;
             flex-direction: column;
             text-align: left;
@@ -299,24 +300,24 @@
             font-size: 0.82rem;
             font-weight: 700;
             color: var(--social-text);
-            margin-bottom: 4px;
+            margin-bottom: 0.38rem;
             padding-left: 14px;
             letter-spacing: 0.02em;
         }
 
         /* Assistance Notice pengganti Social Login Palsu */
         .auth-help-notice {
-            margin-top: 1rem;
-            padding: 10px 16px;
-            border-radius: 12px;
+            margin-top: 1.15rem;
+            padding: 0.75rem 1rem;
+            border-radius: 14px;
             background: rgba(0, 180, 216, 0.08);
             border: 1px solid rgba(0, 180, 216, 0.25);
             text-align: center;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--social-text);
-            max-width: 380px;
+            max-width: 370px;
             width: 100%;
-            line-height: 1.5;
+            line-height: 1.55;
         }
 
         [data-theme="light"] .auth-help-notice {
@@ -339,15 +340,15 @@
 
         /* Input Fields */
         .input-field {
-            max-width: 380px;
+            max-width: 370px;
             width: 100%;
             background-color: var(--input-bg);
             margin: 0;
-            height: 52px;
+            height: 46px;
             border-radius: 55px;
             display: grid;
-            grid-template-columns: 15% 72% 13%;
-            padding: 0 0.8rem 0 0.4rem;
+            grid-template-columns: 46px 1fr 42px;
+            padding: 0 0.65rem 0 0.35rem;
             position: relative;
             transition: 0.3s ease;
             border: 1.5px solid var(--input-border);
@@ -355,7 +356,8 @@
         }
 
         .input-field.no-toggle {
-            grid-template-columns: 15% 85%;
+            grid-template-columns: 46px 1fr;
+            padding-right: 1rem;
         }
 
         .input-field:focus-within {
@@ -479,8 +481,8 @@
             align-items: center;
             justify-content: space-between;
             width: 100%;
-            max-width: 380px;
-            margin: 6px 0 10px 0;
+            max-width: 370px;
+            margin: -0.15rem 0 0.9rem 0;
             font-size: 0.82rem;
         }
 
@@ -507,13 +509,13 @@
             background: var(--primary-btn);
             border: none;
             outline: none;
-            height: 48px;
+            height: 46px;
             border-radius: 49px;
             color: #fff;
             text-transform: uppercase;
             font-weight: 700;
             letter-spacing: 0.03em;
-            margin: 10px 0;
+            margin: 0.35rem 0 0 0;
             cursor: pointer;
             transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
             font-size: 0.88rem;
@@ -616,20 +618,20 @@
         .panel {
             display: flex;
             flex-direction: column;
-            align-items: flex-end;
-            justify-content: space-around;
+            align-items: center;
+            justify-content: center;
             text-align: center;
             z-index: 6;
             pointer-events: none;
         }
 
         .left-panel {
-            padding: 3rem 17% 2rem 12%;
+            padding: 3rem 16% 2rem 10%;
             pointer-events: all;
         }
 
         .right-panel {
-            padding: 3rem 12% 2rem 17%;
+            padding: 3rem 10% 2rem 16%;
             pointer-events: none;
         }
 
@@ -711,7 +713,7 @@
         }
 
         .container.sign-up-mode .signin-signup {
-            left: 25%;
+            left: 0%;
         }
 
         .container.sign-up-mode form.sign-up-form {
@@ -741,12 +743,12 @@
         /* Alert notifications */
         .alert-box {
             width: 100%;
-            max-width: 380px;
+            max-width: 370px;
             padding: 0.65rem 0.95rem;
             border-radius: 12px;
             font-size: 0.82rem;
             font-weight: 600;
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.9rem;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -797,26 +799,54 @@
             }
 
             .container {
-                min-height: 840px;
+                min-height: 760px;
                 height: auto;
                 max-width: 500px;
             }
 
-            .signin-signup {
-                width: 100%;
-                top: 59%;
-                transform: translate(-50%, -50%);
-                transition: 1s 0.8s ease-in-out;
+            .forms-container {
+                min-height: 0;
+                display: block;
+                padding: 195px 0 1.5rem 0;
+                transition: padding 0.9s 0.5s ease-in-out;
+            }
+
+            .container.sign-up-mode .forms-container {
+                padding: 1.5rem 0 195px 0;
             }
 
             .signin-signup,
             .container.sign-up-mode .signin-signup {
-                left: 50%;
+                position: relative;
+                top: auto;
+                left: 0;
+                width: 100%;
+                transform: none;
+                transition: none;
+            }
+
+            form.sign-up-form {
+                position: absolute;
+                top: 0;
+                left: 0;
+                visibility: hidden;
+            }
+
+            .container.sign-up-mode form.sign-up-form {
+                position: relative;
+                visibility: visible;
+            }
+
+            .container.sign-up-mode form.sign-in-form {
+                position: absolute;
+                top: 0;
+                left: 0;
+                visibility: hidden;
             }
 
             .panels-container {
                 grid-template-columns: 1fr;
-                grid-template-rows: 185px 1fr 185px;
+                grid-template-rows: 180px 1fr 180px;
             }
 
             .panel {
@@ -872,7 +902,7 @@
                 height: 1500px;
                 transform: translateX(-50%);
                 left: 50%;
-                bottom: 77%;
+                bottom: calc(100% - 180px);
                 right: initial;
                 top: initial;
                 transition: 2s ease-in-out;
@@ -880,7 +910,7 @@
 
             .container.sign-up-mode:before {
                 transform: translate(-50%, 100%);
-                bottom: 23%;
+                bottom: 180px;
                 right: initial;
             }
 
@@ -896,19 +926,14 @@
                 transform: translateY(300px);
             }
 
-            .container.sign-up-mode .signin-signup {
-                top: 40%;
-                transform: translate(-50%, -50%);
-            }
-
             .mobile-switch-text {
                 display: block;
-                margin-top: 0.65rem;
+                margin-top: 0.85rem;
                 font-size: 0.82rem;
             }
 
             form {
-                padding: 1rem 2rem;
+                padding: 0.75rem 2rem;
             }
 
             .title {
@@ -925,7 +950,7 @@
 
             .form-field-group {
                 max-width: 360px;
-                margin: 3px 0 5px;
+                margin: 0 0 0.75rem 0;
             }
 
             .input-field {
@@ -962,7 +987,7 @@
 
             .btn {
                 height: 44px;
-                margin: 8px 0;
+                margin: 0.35rem 0 0 0;
                 font-size: 0.84rem;
             }
 
@@ -1002,7 +1027,7 @@
             }
 
             form {
-                padding: 0.75rem 1.25rem;
+                padding: 0.5rem 1.25rem;
             }
 
             .title {
@@ -1016,13 +1041,13 @@
 
             .form-field-group {
                 max-width: 100%;
-                margin: 2px 0 4px;
+                margin: 0 0 0.7rem 0;
             }
 
             .field-label {
                 font-size: 0.78rem;
-                padding-left: 10px;
-                margin-bottom: 2px;
+                padding-left: 12px;
+                margin-bottom: 0.3rem;
             }
 
             .input-field {

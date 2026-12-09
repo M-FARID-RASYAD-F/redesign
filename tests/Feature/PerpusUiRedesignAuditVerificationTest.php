@@ -209,4 +209,42 @@ class PerpusUiRedesignAuditVerificationTest extends TestCase
         $this->assertStringContainsString('perpus-pills-row', $content);
         $this->assertStringContainsString('perpus-books-grid', $content);
     }
+
+    /**
+     * Item 7: Beranda and related book cards wrap cover badges inside overlay container
+     */
+    public function test_beranda_and_related_book_cards_wrap_badges_in_overlay_container(): void
+    {
+        $category = BookCategory::create(['name' => 'Al-Qur\'an & Tafsir', 'slug' => 'alquran-tafsir']);
+        $firstBook = Book::create([
+            'category_id' => $category->id,
+            'title' => 'Tafsir Al-Azhar (Jilid Lengkap)',
+            'author' => 'Prof. Dr. Buya Hamka',
+            'stock' => 6,
+            'available' => 4,
+        ]);
+        Book::create([
+            'category_id' => $category->id,
+            'title' => 'Ulumul Qur\'an Praktis',
+            'author' => 'Dr. Ahmad',
+            'stock' => 3,
+            'available' => 2,
+        ]);
+
+        $homeResponse = $this->get('/');
+        $homeResponse->assertOk();
+        $homeContent = $homeResponse->getContent();
+        $perpusSection = strstr($homeContent, 'id="perpustakaan"');
+        $this->assertNotFalse($perpusSection);
+        $this->assertStringContainsString('<div class="perpus-book-cover-badges">', $perpusSection);
+        $this->assertDoesNotMatchRegularExpression('/perpus-book-cover-img[^>]*>\s*<span class="perpus-book-badge-/s', $perpusSection);
+
+        $detailResponse = $this->get(route('perpus.show', $firstBook->id));
+        $detailResponse->assertOk();
+        $detailContent = $detailResponse->getContent();
+        $relatedSection = strstr($detailContent, 'perpus-related-grid');
+        $this->assertNotFalse($relatedSection);
+        $this->assertStringContainsString('<div class="perpus-book-cover-badges">', $relatedSection);
+        $this->assertDoesNotMatchRegularExpression('/perpus-book-cover-img[^>]*>\s*<span class="perpus-book-badge-/s', $relatedSection);
+    }
 }

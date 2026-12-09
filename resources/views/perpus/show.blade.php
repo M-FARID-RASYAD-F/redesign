@@ -296,7 +296,7 @@
                 @foreach($related as $rel)
                 <div class="perpus-book-card">
                     <!-- Thumbnail Cover Image -->
-                    <div class="perpus-book-cover-wrap" style="height: 180px; padding: 10px;">
+                    <div class="perpus-book-cover-wrap" style="height: 196px; padding: 34px 10px 10px;">
                         <img src="{{ $rel->cover_url }}"
                              alt="Sampul buku {{ $rel->title }}"
                              width="140"
@@ -304,11 +304,13 @@
                              loading="lazy"
                              onerror="this.onerror=null; this.src='{{ asset('images/book-placeholder.svg') }}';"
                              class="perpus-book-cover-img"
-                             style="max-height: 155px;">
+                             style="max-height: 150px;">
                         
-                        <span class="perpus-book-badge-stock {{ $rel->available > 0 ? 'stock-available' : 'stock-empty' }}" style="font-size: 0.65rem; padding: 2px 7px;">
-                            {{ $rel->available > 0 ? $rel->available . ' Tersedia' : 'Habis' }}
-                        </span>
+                        <div class="perpus-book-cover-badges">
+                            <span class="perpus-book-badge-stock {{ $rel->available > 0 ? 'stock-available' : 'stock-empty' }}" style="font-size: 0.65rem; padding: 2px 7px;">
+                                {{ $rel->available > 0 ? $rel->available . ' Tersedia' : 'Habis' }}
+                            </span>
+                        </div>
                     </div>
 
                     <!-- Details Body -->

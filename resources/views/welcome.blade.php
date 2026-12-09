@@ -326,17 +326,20 @@
                          onerror="this.onerror=null; this.src='{{ asset('images/book-placeholder.svg') }}';"
                          class="perpus-book-cover-img">
                     
-                    <span class="perpus-book-badge-cat">
-                        {{ $buku['category_name'] }}
-                    </span>
+                    <div class="perpus-book-cover-badges">
+                        <span class="perpus-book-badge-cat" title="{{ $buku['category_name'] }}">
+                            {{ $buku['category_name'] }}
+                        </span>
 
-                    <span class="perpus-book-badge-stock {{ ($buku['available'] ?? 0) > 0 ? 'stock-available' : 'stock-empty' }}">
-                        @if(($buku['available'] ?? 0) > 0)
-                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-white animate-pulse mr-1" aria-hidden="true"></span>{{ $buku['available'] }} Tersedia
-                        @else
-                            Habis
-                        @endif
-                    </span>
+                        <span class="perpus-book-badge-stock {{ ($buku['available'] ?? 0) > 0 ? 'stock-available' : 'stock-empty' }}"
+                              aria-label="Status ketersediaan: {{ ($buku['available'] ?? 0) > 0 ? $buku['available'] . ' eksemplar tersedia' : 'stok habis' }}">
+                            @if(($buku['available'] ?? 0) > 0)
+                                <span class="inline-block w-1.5 h-1.5 rounded-full bg-white animate-pulse mr-1" aria-hidden="true"></span>{{ $buku['available'] }} Tersedia
+                            @else
+                                Habis
+                            @endif
+                        </span>
+                    </div>
                 </div>
 
                 <div class="perpus-book-body">
